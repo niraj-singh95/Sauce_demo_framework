@@ -1,0 +1,12 @@
+{
+    "credentials":{
+    "validUser": "standard_user",
+    "validPassword": "secret_sauce",
+    "invalidUser": "wrong_user",
+    "invalidPassword": "wrong_password"   
+    },
+    "products":{
+        "backpack": "Sauce Labs Backpack",
+        "bikelight": "Sauce Labs Bike Light"
+    }
+}
