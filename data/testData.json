@@ -6,7 +6,12 @@
     "invalidPassword": "wrong_password"   
     },
     "products":{
-        "backpack": "Sauce Labs Backpack",
-        "bikelight": "Sauce Labs Bike Light"
+        "backpack": "sauce-labs-backpack",
+        "bikelight": "sauce-labs-bike-light"
+    },
+    "customerDetails":{
+        "firstname": "standard_user",
+        "lastname": "press",
+        "postalCode": "12345"
     }
 }
