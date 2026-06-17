@@ -124,5 +124,21 @@ test.describe('SauceDemo Masster E-commerce Framework Testing Suite', ()=>{
             await checkoutPage.fillCustomerInformation(testData.customerDetails.firstname,testData.customerDetails.lastname,testData.customerDetails.postalCode);
             await expect(page).toHaveURL('/checkout-step-two.html');
         });
+        test('TC18: Financial total price calculation summary details presence verification', async()=>{
+            await checkoutPage.fillCustomerInformation(testData.customerDetails.firstname,testData.customerDetails.lastname,testData.customerDetails.postalCode);
+            await expect(checkoutPage.summaryTotalLabel).toBeVisible();
+            await expect(checkoutPage.summaryTotalLabel).toContainText('Total: $');
+        });
+        test('TC19: Successful final confirmation order submission', async()=>{
+            await checkoutPage.fillCustomerInformation(testData.customerDetails.firstname,testData.customerDetails.lastname,testData.customerDetails.postalCode);
+            await checkoutPage.clickFinish();
+            await expect(checkoutPage.completeHeader).toHaveText('Thank you for your order!');
+        });
+        test('TC20: System tracking cordinates revert back directly into clean catalog layout state after final reset confirmation ', async({page})=>{
+            await checkoutPage.fillCustomerInformation(testData.customerDetails.firstname,testData.customerDetails.lastname,testData.customerDetails.postalCode);
+            await checkoutPage.clickFinish();
+            await page.locator('[data-test="back-to-products"]').click();
+            await expect(page).toHaveURL('inventory.html');
+        });
     });
 });
